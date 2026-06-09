@@ -14,16 +14,21 @@ return {
     opts  = {
       -- Don't override the native f/t/F/T char motions in operator-pending mode
       -- so that df( and similar still work as expected.
+      mode = "fuzzy",
       modes = {
         char = { enabled = false },
       },
       label = {
         uppercase = false,
         -- Prefer labels close to the cursor
-        distance  = true,
+        distance  = false,
       },
     },
-    keys = {
+    init  = function()
+      local core_utils = require("config.utils")
+      core_utils.add_wk_group("<leader>a", "Flash/Flash")
+    end,
+    keys  = {
       -- 'f' in normal/visual mode → flash jump (mirrors IdeaVim 'f' = AceAction)
       -- Note: this overrides native f{char} in n/x modes.
       -- For native f{char} in operator-pending: df( still works (char mode disabled above).
@@ -60,25 +65,12 @@ return {
         mode = { "n", "x", "o" },
         function()
           require("flash").jump({
-            search  = { mode = "search" },
+            search    = { mode = "search" },
             highlight = { label = { after = { 0, 0 } } },
-            pattern = "^",
+            pattern   = "^",
           })
         end,
         desc = "Flash line starts",
-      },
-      -- Line indent jump (mirrors <leader>ai AceLineIndentsAction)
-      {
-        "<leader>ai",
-        mode = { "n", "x", "o" },
-        function()
-          require("flash").jump({
-            search  = { mode = "search" },
-            highlight = { label = { after = { 0, 0 } } },
-            pattern = "^%s*%S",
-          })
-        end,
-        desc = "Flash line indents",
       },
     },
   },
@@ -90,7 +82,12 @@ return {
     "ThePrimeagen/harpoon",
     branch       = "harpoon2",
     dependencies = "nvim-lua/plenary.nvim",
-    config = function()
+    init         = function()
+      local core_utils = require("config.utils")
+      core_utils.add_wk_group(";h", "Harpoon")
+      core_utils.add_wk_group(";;", "Harpoon slots")
+    end,
+    config       = function()
       local harpoon = require("harpoon")
       harpoon:setup({
         settings = {

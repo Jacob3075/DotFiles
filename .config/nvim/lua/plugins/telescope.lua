@@ -24,7 +24,6 @@ return {
     keys         = {
       -- ── Files (mirrors <leader>f* from IdeaVim) ─────────────
       { "<leader>ff",       "<cmd>Telescope find_files<cr>",            desc = "Find files" },
-      { "<leader>fr",       "<cmd>Telescope oldfiles<cr>",              desc = "Recent files" },
       { "<leader><leader>", "<cmd>Telescope oldfiles<cr>",              desc = "Recent files" },
       { "<leader>fs",       "<cmd>Telescope lsp_workspace_symbols<cr>", desc = "Workspace symbols" },
       { "<leader>fc",       "<cmd>Telescope lsp_workspace_symbols<cr>", desc = "Goto class / symbol" },

@@ -24,8 +24,8 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
   })
   if vim.v.shell_error ~= 0 then
     vim.api.nvim_echo({
-      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-      { out, "WarningMsg" },
+      { "Failed to clone lazy.nvim:\n",  "ErrorMsg" },
+      { out,                             "WarningMsg" },
       { "\nPress any key to continue..." },
     }, true, {})
     vim.fn.getchar()
@@ -47,8 +47,8 @@ require("lazy").setup({
     colorscheme = { "catppuccin" },
   },
   checker = {
-    enabled = true,   -- check for plugin updates in background
-    notify = false,   -- don't notify on every startup, only when :Lazy is opened
+    enabled = true, -- check for plugin updates in background
+    notify = false, -- don't notify on every startup, only when :Lazy is opened
   },
   performance = {
     rtp = {

@@ -128,6 +128,9 @@ return {
       { "<leader>ba", assign_buffer_to_group,         desc = "Bufferline: Assign file to group" },
       { "<leader>bs", switch_to_group_buffer,         desc = "Bufferline: Switch/Find files in group" },
     },
+    init = function()
+      require("config.utils").add_wk_group("<leader>b", "󰓩 Buffers")
+    end,
     opts = {
       options = {
         mode                    = "buffers",

@@ -22,8 +22,8 @@ return {
   -- gcc toggle line · gbc toggle block · gc{motion} · gb{motion}
   {
     "numToStr/Comment.nvim",
-    event  = "VeryLazy",
-    opts   = {
+    event = "VeryLazy",
+    opts  = {
       -- Keep defaults: gcc, gbc, gc{motion}, gb{motion}
       -- Works with treesitter for correct comment strings per language
       pre_hook = function(ctx)
@@ -66,9 +66,9 @@ return {
     init  = function()
       -- Set before plugin loads
       vim.g.VM_maps = {
-        ["Add Cursor Down"] = "<A-j>",
-        ["Add Cursor Up"]   = "<A-k>",
-        ["Find Under"]      = "<C-n>",
+        ["Add Cursor Down"]    = "<A-j>",
+        ["Add Cursor Up"]      = "<A-k>",
+        ["Find Under"]         = "<C-n>",
         ["Find Subword Under"] = "<C-n>",
       }
       vim.g.VM_theme = "codedark"

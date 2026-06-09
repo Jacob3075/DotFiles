@@ -13,6 +13,9 @@ return {
   {
     "lewis6991/gitsigns.nvim",
     event = { "BufReadPre", "BufNewFile" },
+    init  = function()
+      require("config.utils").add_wk_group("<leader>v", "VCS / Git")
+    end,
     opts  = {
       signs = {
         add          = { text = "▎" },
@@ -32,13 +35,13 @@ return {
         -- ── Hunk navigation (mirrors [c / ]c from IdeaVim) ───
         map("n", "]c", function()
           if vim.wo.diff then return "]c" end
-          vim.schedule(gs.next_hunk)
+          vim.schedule(function() gs.next_hunk({ target = 'all' }) end)
           return "<Ignore>"
         end, "Next change marker")
 
         map("n", "[c", function()
           if vim.wo.diff then return "[c" end
-          vim.schedule(gs.prev_hunk)
+          vim.schedule(function() gs.prev_hunk({ target = 'all' }) end)
           return "<Ignore>"
         end, "Prev change marker")
 
@@ -46,7 +49,7 @@ return {
         map("n", "<leader>vd", gs.preview_hunk, "VCS: show current change marker")
         map("n", "<leader>va", gs.toggle_current_line_blame, "VCS: annotate (blame toggle)")
         map({ "n", "v" }, "<leader>vr", "<cmd>Gitsigns reset_hunk<cr>", "VCS: rollback changed lines")
-        map("n", "<leader>vD", function() gs.diffthis("~") end, "VCS: compare last version")
+        map("n", "<leader>vD", function() gs.diffthis("master") end, "VCS: compare last version")
         map("n", "<leader>vs", gs.stage_hunk, "VCS: stage hunk")
         map("n", "<leader>vu", gs.undo_stage_hunk, "VCS: unstage hunk")
         map("n", "<leader>vS", gs.stage_buffer, "VCS: stage buffer")

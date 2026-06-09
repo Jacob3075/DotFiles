@@ -23,7 +23,7 @@ return {
         desc = "Format file / range",
       },
     },
-    opts = {
+    opts  = {
       formatters_by_ft = {
         lua        = { "stylua" },
         go         = { "gofumpt", "goimports" },
@@ -54,9 +54,9 @@ return {
       local lint = require("lint")
 
       lint.linters_by_ft = {
-        go  = { "golangcilint" },
-        sh  = { "shellcheck" },
-        bash= { "shellcheck" },
+        go   = { "golangcilint" },
+        sh   = { "shellcheck" },
+        bash = { "shellcheck" },
         -- rust: handled by rust-analyzer LSP diagnostics
       }
 

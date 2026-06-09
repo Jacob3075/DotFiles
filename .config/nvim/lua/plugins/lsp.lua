@@ -86,10 +86,6 @@ return {
           map("n", "gs", vim.lsp.buf.type_definition, "Goto type / super")
           map("n", "gr", "<cmd>Telescope lsp_references<cr>", "Goto references")
 
-          -- Peek (mirrors zP / zc from IdeaVim)
-          map("n", "zP", vim.lsp.buf.hover, "Hover / quick type definition")
-          map("n", "zc", vim.lsp.buf.hover, "Context info")
-
           -- Show (mirrors <leader>s* from IdeaVim)
           map("n", "<leader>si", "<cmd>Telescope lsp_implementations<cr>", "Show implementations")
           map("n", "<leader>su", "<cmd>Telescope lsp_references<cr>", "Show usages")
