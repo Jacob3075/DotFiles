@@ -11,6 +11,7 @@ The old 2021–2024 setup (i3, awesome, qtile, polybar, rofi, …) is in the his
 alias dot 'git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 
 dot status                  # only shows tracked files
+dot ls-files                # everything that's tracked
 dot add ~/.config/foo/bar   # start tracking a file
 dot commit -m "…" && dot push
 ```
@@ -36,22 +37,6 @@ Untracked files are hidden (`status.showUntrackedFiles no`), so nothing in `$HOM
 
 `dot checkout -f` only replaces files this repo tracks; everything else the installer wrote is left alone.
 
-## What's tracked
-
-| Path | What |
-|---|---|
-| `.config/hypr/custom/` | My Hyprland overrides on top of dots-hyprland (kept by its installer) |
-| `.config/hypr/monitors.lua`, `hypridle.conf`, `hyprlock.conf` | Machine-specific Hyprland bits |
-| `.config/hypr/hyprland/shellOverrides/main.lua` | Shell settings (installer blanks this file) |
-| `.config/kitty/kitty.conf` | Installer overwrites this; my changes: `window_margin_width 8`, ctrl+f search maps commented out |
-| `.config/fish/conf.d/` | Personal fish config (aliases, PATH, zoxide). `config.fish` itself is left as upstream |
-| `.config/nvim/` | Neovim config (lazy.nvim) |
-| `.config/herdr/config.toml` | herdr keys and UI |
-| `.claude/settings.json`, `.claude/statusline.sh` | Claude Code settings and status line |
-| `.config/opencode/` | opencode config (`opencode.jsonc`, `cli.json`, `tui.jsonc`) |
-| `.local/bin/etc-snapshot` | Tracks configs that live in `/etc` (see below) |
-| `.local/share/etc-snapshot/` | The `/etc` snapshots (CoolerControl fan curves etc.) |
-
 ## Hyprland / quickshell (upstream projects)
 
 Not tracked here; installed from upstream and customised through the files above.
@@ -65,7 +50,7 @@ Not tracked here; installed from upstream and customised through the files above
 
 | Installer does | Files |
 |---|---|
-| Overwrites (need restoring) | `hypr/hyprland/shellOverrides/main.lua` (blanked), `kitty/kitty.conf` |
+| Overwrites (need restoring) | `hypr/hyprland/shellOverrides/main.lua` (blanked), `kitty/kitty.conf` (mine: `window_margin_width 8`, ctrl+f search maps commented out) |
 | Leaves alone | `hypr/custom/`, `fish/conf.d/`; `hypridle.conf` and `hyprlock.conf` (it writes its version as `*.new` instead) |
 | Doesn't touch | everything else (nvim, herdr, Claude, opencode, etc-snapshot) |
 
