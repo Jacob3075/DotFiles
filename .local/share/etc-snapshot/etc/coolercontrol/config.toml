@@ -1,0 +1,283 @@
+# This is the CoolerControl configuration file.
+# Comments and most formatting is preserved.
+# Most of this file you can edit by hand, but it is recommended to stop the daemon when doing so.
+# -------------------------------
+
+
+# Unique ID Device List
+# -------------------------------
+# This is a simple UID and device name key-value pair, that is automatically generated at startup
+#  to help humans distinguish which UID belongs to which device in this config file.
+#  Only the device name is given here, complete Device information can be requested from the API.
+#  UIDs are generated sha256 hashes based on specific criteria to help determine device uniqueness.
+# ANY CHANGES WILL BE OVERWRITTEN.
+# Example:
+# 21091c4fb341ceab6236e8c9e905ccc263a4ac08134b036ed415925ba4c1645d = "Nvidia GPU"
+[devices]
+eaa105eb99d54afc424f6555e5d9652fab0d471b0946d1599e435e08e103977c = "r8169_0_c00:00"
+2ac5b76d82c8869cc6eba1dac18480fb4f968928a7468b0706e21715abce48ac = "nvme1"
+03bc2c5d1a5e8e18045ba44f486cf242b174eb6a0e19629fd83d37a6e1424520 = "nvme0"
+3c18ac1d085cfea3de1549a923b5cede793df73546d2e25f81cb095772ef2e70 = "spd5118"
+6b77c80578c955a9f66a72198e096920547c5b3675b8ca6f4f790f00e64ec1b2 = "NVIDIA GeForce RTX 5060 Ti"
+440a7ec177c493ed089993869e30534420768c144e725ef2e1ef061048e39391 = "spd5118"
+13636fca73f21910fbb6513b2469ebb48d3a67add3af6fe40ab2c89455ac5ff9 = "amdgpu"
+49ec2185cf80056d30367a576f6de847d1ed503053691b82a49ebf9c38f7a997 = "mt7921_phy0"
+19e098e312e1b1b39163a343ea22b6ea17f18ec1a803ffe0ce44f5bacd6076ee = "Custom Sensors"
+78d975e6e52d8190209d0c129492415449a43d59c0fba59031c2cbd54cdf9e98 = "AMD Ryzen 7 9700X 8-Core Processor"
+547e218aec19fccc2143f5aa7c88f8cfb54615dc66b9c91797f64a0b9ed3629c = "nct6687"
+7bfee7e15e0af819a1c74ac2f088d69197bdae5f361d2af4da2960c931be3cc7 = "nct6687"
+7a4fd652480ce2951fdc99061042cb1902c01b561362b652a2b2eeff7a817528 = "spd5118"
+a68b1620a57bd605b163fb4d3a2544525a22da786bd27358907266168dff7379 = "spd5118"
+1a1f27e4c9a6f31abd2493cf107df416caa9c9605d453cc9e83e4d32cf7572b1 = "spd5118"
+a2e99a9eb08cd6128353bbefd0ae69612316575ce4d4edf774b7f0e66cf10f97 = "spd5118"
+0c4cbce455358e7b2ce75e9c7c1a2007d7da0175f19a35fab9352ec5e52f9523 = "prom21_xhci"
+
+
+# Legacy690 Option for devices
+# -------------------------------
+# There are 2 Asetek 690LC liquid coolers that have the same device ID.
+#  To tell them apart we need user input to know which cooler we're actually dealing with.
+#  This is an assignment of liquidctl AseTek690LC device UIDs to true/false:
+#   true = Legacy690 Cooler aka NZXT Kraken X40, X60, X31, X41, X51 and X61
+#   false = Modern690 Cooler aka EVGA CLC 120 (CLC12), 240, 280 and 360
+# Example:
+# 21091c4fb341ceab6236e8c9e905ccc263a4ac08134b036ed415925ba4c1645d = true
+[legacy690]
+
+
+# Device Settings
+# -------------------------------
+# This is where CoolerControl will save device settings for the cooresponding device.
+# Settings can be set here also specifically by hand. (restart required for applying)
+# These settings are applied on startup and each is overwritten once a new setting
+# has been applied.
+# Example:
+# [device-settings.4b9cd1bc5fb2921253e6b7dd5b1b011086ea529d915a86b3560c236084452807]
+# pump = { speed_fixed = 30 }
+# logo = { lighting = { mode = "fixed", colors = [[0, 255, 255]] } }
+# ring = { lighting = { mode = "spectrum-wave", backward = true, colors = [] } }
+[device-settings]
+
+[device-settings.6b77c80578c955a9f66a72198e096920547c5b3675b8ca6f4f790f00e64ec1b2]
+fan1 = { profile_uid = "553dc2d4-5219-4787-9a30-aa6b8e4399c5" }
+
+[device-settings.7bfee7e15e0af819a1c74ac2f088d69197bdae5f361d2af4da2960c931be3cc7]
+fan1 = { profile_uid = "70efdc3c-5e7b-49eb-b68c-b37a1436edde" }
+fan4 = { profile_uid = "69785fc1-5ced-4a73-8c03-d0cc6d51b86f" }
+fan5 = { profile_uid = "69785fc1-5ced-4a73-8c03-d0cc6d51b86f" }
+
+
+# A list of profiles to be used with each device's settings
+# -------------------------------
+[[profiles]]
+uid = "0"
+name = "Default Profile"
+p_type = "Default"
+function = "0"
+
+[[profiles]]
+uid = "0840dd7f-04cb-4c72-9303-4d78f0e92a55"
+name = "My Profile"
+p_type = "Default"
+speed_profile = []
+function_uid = "02ba5ea0-89cc-4085-808f-c3b1cc97963b"
+
+[[profiles]]
+uid = "70efdc3c-5e7b-49eb-b68c-b37a1436edde"
+name = "CPU Fan Curve"
+p_type = "Graph"
+speed_profile = [[30.0, 15], [40.0, 30], [59.1, 65], [70.2, 86], [80.0, 100]]
+temp_source = { temp_name = "sensor1", device_uid = "19e098e312e1b1b39163a343ea22b6ea17f18ec1a803ffe0ce44f5bacd6076ee" }
+temp_min = 30.0
+temp_max = 80.0
+function_uid = "f351572c-2a81-4e5b-a733-afef386d5d78"
+offset_profile = []
+
+[[profiles]]
+uid = "553dc2d4-5219-4787-9a30-aa6b8e4399c5"
+name = "GPU Fan Curve"
+p_type = "Graph"
+speed_profile = [[38.0, 30], [47.0, 43], [55.1, 59], [71.1, 87], [80.0, 100]]
+temp_source = { temp_name = "GPU Temp Hotspot", device_uid = "6b77c80578c955a9f66a72198e096920547c5b3675b8ca6f4f790f00e64ec1b2" }
+temp_min = 38.0
+temp_max = 80.0
+function_uid = "f351572c-2a81-4e5b-a733-afef386d5d78"
+
+[[profiles]]
+uid = "69785fc1-5ced-4a73-8c03-d0cc6d51b86f"
+name = "CPU + GPU"
+p_type = "Mix"
+speed_profile = []
+function_uid = "0"
+member_profile_uids = ["70efdc3c-5e7b-49eb-b68c-b37a1436edde", "553dc2d4-5219-4787-9a30-aa6b8e4399c5"]
+mix_function_type = "Max"
+offset_profile = []
+
+# A list of functions to be applied to the various profiles
+# -------------------------------
+[[functions]]
+uid = "0"
+name = "Default Function"
+f_type = "Identity"
+
+[[functions]]
+uid = "02ba5ea0-89cc-4085-808f-c3b1cc97963b"
+name = "My Function"
+f_type = "Identity"
+duty_minimum = 2
+duty_maximum = 100
+
+[[functions]]
+uid = "f351572c-2a81-4e5b-a733-afef386d5d78"
+name = "Default Function"
+f_type = "Standard"
+duty_minimum = 2
+duty_maximum = 100
+step_size_min_decreasing = 0
+step_size_max_decreasing = 0
+response_delay = 1
+deviance = 1.5
+only_downward = false
+threshold_hopping = true
+
+
+# Cooler Control Settings
+# -------------------------------
+# This is where CoolerControl specifc general and specifc device settings are set. These device
+# settings differ from the above Device Settings, in that they are applied to CoolerControl,
+# and not on the devices themselves. For ex. settings such as disabling/enabling a particular device.
+[settings]
+
+# whether to apply the saved device settings on daemon startup
+apply_on_boot = true
+
+# Whether to enable the integration with liquidctl.
+# Disabling this will prevent any communication with liquidctl,
+# and all HWMon supported devices will be shown.
+liquidctl_integration = true
+
+# There are some devices that are supported both by liquidctl and hwmon drivers. Normally the
+# preference is to use liquidctl as it supports more features such as RGB control. There are
+# some cases where the hwmon driver is preferred though. Note: Care should be taken to blacklist
+# one of the devices to avoid needlessly loading the device IO and avoid concurrency issues.
+# Use at your own risk.
+hide_duplicate_devices = true
+
+# Will skip initialization calls for liquidctl devices. ONLY USE if you are doing initialiation manually.
+no_init = false
+
+# Startup Delay (seconds) is an integer value between 0 and 10
+startup_delay = 2
+
+# For ThinkPads, wheather to use the 'full-speed' option when settings the fan to 100%
+# This option drives the fan as fast as it can go, which might exceed hardware limits,
+# so use this level with caution.
+thinkpad_full_speed = false
+
+# API Address and Port:
+# The daemon by default uses port 11987 and the standard loopback IPv4 and IPv6 addresses.
+# You can set an IPv4, IPv6 or both addresses to listen on. An empty string will disable the address.
+# It is highly recommended to use the default settings unless you have a specific reason to change them
+# and understand the implications. The API is not secure and should not be exposed to a public network.
+# For more information see the project wiki.
+# Example:
+# port = 11987
+# ipv4_address = "127.0.0.1"
+# ipv6_address = "::1"
+
+# Whether to compress the response payload from the API. This will reduce the size of the response
+# but will increase CPU usage a tiny bit. This is useful if you are running the API over a network.
+# 'compress' is deprecated, use compress_payload instead.
+compress_payload = true
+
+# The polling rate for sensor data collection. The default is 1.0 second. Limited to values
+# between 0.5 and 5.0 seconds in half-second increments.
+# Note: Caution should be used when using values less than 1.0.
+# poll_rate = 1.0
+
+# Whether to check if drivetemp supported drives are in a suspended state/spun down, and if so,
+# return 0C as their reporting temperature.
+drivetemp_suspend = false
+
+[settings.78d975e6e52d8190209d0c129492415449a43d59c0fba59031c2cbd54cdf9e98]
+name = "AMD Ryzen 7 9700X 8-Core Processor"
+disable = false
+
+[settings.78d975e6e52d8190209d0c129492415449a43d59c0fba59031c2cbd54cdf9e98.channel_settings]
+
+[settings.13636fca73f21910fbb6513b2469ebb48d3a67add3af6fe40ab2c89455ac5ff9]
+name = "AMD Radeon Graphics"
+disable = false
+
+[settings.13636fca73f21910fbb6513b2469ebb48d3a67add3af6fe40ab2c89455ac5ff9.channel_settings]
+
+[settings.6b77c80578c955a9f66a72198e096920547c5b3675b8ca6f4f790f00e64ec1b2]
+name = "NVIDIA GeForce RTX 5060 Ti"
+disable = false
+
+[settings.6b77c80578c955a9f66a72198e096920547c5b3675b8ca6f4f790f00e64ec1b2.channel_settings]
+
+[settings.49ec2185cf80056d30367a576f6de847d1ed503053691b82a49ebf9c38f7a997]
+name = "mt7921_phy0"
+disable = false
+
+[settings.49ec2185cf80056d30367a576f6de847d1ed503053691b82a49ebf9c38f7a997.channel_settings]
+
+[settings.7bfee7e15e0af819a1c74ac2f088d69197bdae5f361d2af4da2960c931be3cc7]
+name = "nct6687"
+disable = false
+
+[settings.7bfee7e15e0af819a1c74ac2f088d69197bdae5f361d2af4da2960c931be3cc7.channel_settings]
+temp6 = { label = "Pc Ie X1", disabled = true }
+fan8 = { label = "System Fan #6", disabled = true }
+fan3 = { label = "System Fan #1", disabled = true }
+fan6 = { label = "System Fan #4", disabled = true }
+fan7 = { label = "System Fan #5", disabled = true }
+fan2 = { label = "Pump Fan", disabled = true }
+
+[settings.03bc2c5d1a5e8e18045ba44f486cf242b174eb6a0e19629fd83d37a6e1424520]
+name = "KINGSTON SNV2S1000G"
+disable = false
+
+[settings.03bc2c5d1a5e8e18045ba44f486cf242b174eb6a0e19629fd83d37a6e1424520.channel_settings]
+
+[settings.2ac5b76d82c8869cc6eba1dac18480fb4f968928a7468b0706e21715abce48ac]
+name = "Samsung SSD 990 EVO 1TB"
+disable = false
+
+[settings.2ac5b76d82c8869cc6eba1dac18480fb4f968928a7468b0706e21715abce48ac.channel_settings]
+
+[settings.eaa105eb99d54afc424f6555e5d9652fab0d471b0946d1599e435e08e103977c]
+name = "r8169_0_c00:00"
+disable = false
+
+[settings.eaa105eb99d54afc424f6555e5d9652fab0d471b0946d1599e435e08e103977c.channel_settings]
+
+[settings.3c18ac1d085cfea3de1549a923b5cede793df73546d2e25f81cb095772ef2e70]
+name = "spd5118"
+disable = false
+
+[settings.3c18ac1d085cfea3de1549a923b5cede793df73546d2e25f81cb095772ef2e70.channel_settings]
+
+[settings.440a7ec177c493ed089993869e30534420768c144e725ef2e1ef061048e39391]
+name = "spd5118"
+disable = false
+
+[settings.440a7ec177c493ed089993869e30534420768c144e725ef2e1ef061048e39391.channel_settings]
+
+[[custom_sensors]]
+id = "sensor1"
+cs_type = "Mix"
+mix_function = "WeightedAvg"
+
+[[custom_sensors.sources]]
+temp_source = { temp_name = "temp1", device_uid = "78d975e6e52d8190209d0c129492415449a43d59c0fba59031c2cbd54cdf9e98" }
+weight = 3
+
+[[custom_sensors.sources]]
+temp_source = { temp_name = "temp1", device_uid = "13636fca73f21910fbb6513b2469ebb48d3a67add3af6fe40ab2c89455ac5ff9" }
+weight = 1
+
+# CoolerControl Device settings Example:
+# [settings.4b9cd1bc5fb2921253e6b7dd5b1b011086ea529d915a86b3560c236084452807]
+# disabled = true

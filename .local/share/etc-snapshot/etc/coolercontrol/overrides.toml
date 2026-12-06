@@ -1,0 +1,15 @@
+# CoolerControl display-name overrides.
+# Managed by coolercontrold: comments are not preserved on rewrite.
+# Hand edits are applied at the next daemon startup.
+
+[devices.19e098e312e1b1b39163a343ea22b6ea17f18ec1a803ffe0ce44f5bacd6076ee]
+device_name = "Custom Sensors"
+
+[devices.19e098e312e1b1b39163a343ea22b6ea17f18ec1a803ffe0ce44f5bacd6076ee.channels]
+sensor1 = { channel_label = "Sensor1", label = "CPU + iGPU" }
+
+[devices.6b77c80578c955a9f66a72198e096920547c5b3675b8ca6f4f790f00e64ec1b2]
+device_name = "NVIDIA GeForce RTX 5060 Ti"
+
+[devices.6b77c80578c955a9f66a72198e096920547c5b3675b8ca6f4f790f00e64ec1b2.channels]
+fan1 = { channel_label = "fan1", label = "GPU Fans" }
