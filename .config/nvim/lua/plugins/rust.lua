@@ -102,6 +102,10 @@ return {
       auto_enable = true, -- Draws ownership lines instantly on clean code
       idle_time = 500,    -- Hover threshold (ms) before drawing
       client = {
+        -- Self-installed copy in ~/tools/rustowl: its sysroot (found next to the binary) has the full 1.95 toolchain.
+        -- The AUR rustowl-bin puts a bare /opt/rustowl sysroot (no librustc_driver)
+        -- which rustowl prefers over any other location, breaking analysis. Do not reinstall it.
+        cmd = { vim.fn.expand("~/tools/rustowl/rustowl") },
         on_attach = function(_, bufnr)
           -- The new correct API method to map manual toggling
           vim.keymap.set("n", "<leader>ro", function()
