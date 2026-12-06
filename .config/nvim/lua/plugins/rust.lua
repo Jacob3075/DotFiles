@@ -28,12 +28,32 @@ return {
         server = {
           capabilities = require("blink.cmp").get_lsp_capabilities(),
           on_attach = function(client, bufnr)
-            if client.supports_method("textDocument/inlayHint") then
+            if client:supports_method("textDocument/inlayHint") then
               vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
             end
 
             local opts = { silent = true, buffer = bufnr }
-            vim.keymap.set("n", "<leader>rd", vim.diagnostic.open_float, opts)
+            vim.keymap.set("n", "<leader>rd", function() vim.cmd.RustLsp({ "renderDiagnostic", "current" }) end,
+              { silent = true, buffer = bufnr, desc = "Rust: full cargo-style diagnostic" })
+
+            -- Scheduled so these run after the generic LspAttach maps in lsp.lua (and
+            -- Neovim's default K), which would otherwise overwrite them.
+            vim.schedule(function()
+              if not vim.api.nvim_buf_is_valid(bufnr) then return end
+              -- Grouped code actions (normal mode only; it has no range support, so visual
+              -- <CR><CR> keeps the generic LSP version from lsp.lua)
+              vim.keymap.set("n", "<CR><CR>", function() vim.cmd.RustLsp("codeAction") end,
+                { silent = true, buffer = bufnr, nowait = true, desc = "Rust: code actions" })
+              -- Hover with actions (run/debug/go to impl). Explicit because the built-in
+              -- vim.lsp.buf.hover no longer goes through rustaceanvim's handler.
+              vim.keymap.set("n", "K", function() vim.cmd.RustLsp({ "hover", "actions" }) end,
+                { silent = true, buffer = bufnr, desc = "Rust: hover actions" })
+              vim.keymap.set("n", "<leader>ii", function() vim.cmd.RustLsp({ "hover", "actions" }) end,
+                { silent = true, buffer = bufnr, desc = "Rust: hover actions" })
+              -- Visual K: type/info of the selected expression.
+              vim.keymap.set("x", "K", function() vim.cmd.RustLsp({ "hover", "range" }) end,
+                { silent = true, buffer = bufnr, desc = "Rust: hover selection" })
+            end)
             vim.keymap.set("n", "<leader>re", function() vim.cmd.RustLsp("explainError") end, opts)
             vim.keymap.set("n", "<leader>rt", function() vim.cmd.RustLsp("testables") end, opts)
 
@@ -45,6 +65,10 @@ return {
             run(",,", function() vim.cmd.RustLsp("runnables") end, "Rust: pick runnable")
             run(",c", function() vim.cmd.RustLsp("run") end, "Rust: run test/target at cursor")
             run(",t", function() vim.cmd.RustLsp("testables") end, "Rust: pick test")
+            vim.keymap.set("n", "J", function() vim.cmd.RustLsp("joinLines") end,
+              { silent = true, buffer = bufnr, desc = "Rust: smart join lines" })
+            vim.keymap.set("x", "J", ":RustLsp joinLines<cr>",
+              { silent = true, buffer = bufnr, desc = "Rust: smart join lines" })
             -- Build via overseer so errors land in quickfix + diagnostics
             run(",b", function() require("overseer").run_task({ name = "cargo build" }) end, "Rust: cargo build")
           end,

@@ -90,10 +90,17 @@ return {
           map("n", "<leader>si", "<cmd>Telescope lsp_implementations<cr>", "Show implementations")
           map("n", "<leader>su", "<cmd>Telescope lsp_references<cr>", "Show usages")
           map("n", "<leader>fu", "<cmd>Telescope lsp_references<cr>", "Find usages")
-          map("n", "<leader>ii", vim.lsp.buf.hover, "Expression type info")
+          -- Rust buffers get rustaceanvim versions of these (lua/plugins/rust.lua).
+          -- This autocmd fires once per client (rust-analyzer AND rustowl), so
+          -- without this guard it would overwrite them.
+          local is_rust = vim.bo[buf].filetype == "rust"
+          if not is_rust then
+            map("n", "<leader>ii", vim.lsp.buf.hover, "Expression type info")
+          end
 
           -- Actions / Intentions (mirrors <CR><CR> ShowIntentionActions)
-          map({ "n", "v" }, "<CR><CR>", vim.lsp.buf.code_action, "Show intention actions")
+          vim.keymap.set(is_rust and "v" or { "n", "v" }, "<CR><CR>", vim.lsp.buf.code_action,
+            { buffer = buf, desc = "LSP: " .. "Show intention actions", nowait = true })
 
           -- Format (mirrors <leader>= ReformatCode)
           map({ "n", "v" }, "<leader>=",
