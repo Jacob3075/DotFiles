@@ -1,6 +1,6 @@
-# Personal config restored from ~/ii-original-dots-backup (Aug 21 backup)
-# Lives in conf.d/ on purpose: dots-hyprland's updater syncs config.fish
-# but excludes conf.d/, so this survives `setup install`.
+# Personal fish config.
+# Lives in conf.d/ on purpose: dots-hyprland's installer overwrites config.fish
+# but leaves conf.d/ alone, so this survives `setup install`.
 
 # zoxide: `cd` jumps with frecency
 zoxide init fish --cmd cd | source
@@ -16,7 +16,6 @@ set -gx PATH $PATH /home/jacob/tools/go/bin
 alias oc opencode
 alias occ 'opencode -c'
 
-# Moved from config.fish (dots-hyprland's installer overwrites that file)
 if status is-interactive
     alias lg 'lazygit'
     alias cc 'claude'
