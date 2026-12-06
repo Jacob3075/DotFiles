@@ -24,7 +24,7 @@ return {
     keys         = {
       -- ── Files (mirrors <leader>f* from IdeaVim) ─────────────
       { "<leader>ff",       "<cmd>Telescope find_files<cr>",            desc = "Find files" },
-      { "<leader><leader>", "<cmd>Telescope oldfiles<cr>",              desc = "Recent files" },
+      { "<leader><leader>", function() require("telescope.builtin").oldfiles({ cwd_only = true }) end, desc = "Recent files (cwd)" },
       { "<leader>fs",       "<cmd>Telescope lsp_workspace_symbols<cr>", desc = "Workspace symbols" },
       { "<leader>fc",       "<cmd>Telescope lsp_workspace_symbols<cr>", desc = "Goto class / symbol" },
       { "<leader>fa",       "<cmd>Telescope commands<cr>",              desc = "Commands (actions)" },

@@ -14,7 +14,7 @@ return {
     config = function()
       -- Bind this to your existing <CR><CR> shortcut inside your LSP config instead
       vim.keymap.set({ "n", "v" }, "<CR><CR>", require("actions-preview").code_actions,
-        { desc = "Show intention actions" })
+        { desc = "Show intention actions", nowait = true })
     end,
   },
   {

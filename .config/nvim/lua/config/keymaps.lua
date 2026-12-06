@@ -20,8 +20,8 @@ map("i", "jk", "<Esc>")
 map("i", "jj", "<Esc>")
 
 -- ── Line Navigation ──────────────────────────────────────────
-map({ "n", "v" }, "H", "^",  { desc = "Start of line" })
-map({ "n", "v" }, "L", "$",  { desc = "End of line" })
+map({ "n", "v" }, "H", "^", { desc = "Start of line" })
+map({ "n", "v" }, "L", "$", { desc = "End of line" })
 
 -- ── Window Navigation ────────────────────────────────────────
 map("n", "<leader>h", "<C-w>h", { desc = "Window left" })
@@ -36,31 +36,33 @@ map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
 
 -- ── Split Management (built-in) ───────────────────────────────
-map("n", "<leader>wv", "<C-w>v",  { desc = "Split vertically" })
-map("n", "<leader>wh", "<C-w>s",  { desc = "Split horizontally" })
-map("n", "<leader>wc", "<C-w>q",  { desc = "Close split" })
-map("n", "<leader>wC", "<C-w>o",  { desc = "Close all other splits" })
-map("n", "<leader>ww", "<C-w>p",  { desc = "Jump to last window" })
-map("n", "<leader>wn", "<C-w>w",  { desc = "Next splitter" })
-map("n", "<leader>wp", "<C-w>W",  { desc = "Prev splitter" })
+map("n", "<leader>wv", "<C-w>v", { desc = "Split vertically" })
+map("n", "<leader>wh", "<C-w>s", { desc = "Split horizontally" })
+map("n", "<leader>wc", "<C-w>q", { desc = "Close split" })
+map("n", "<leader>wC", "<C-w>o", { desc = "Close all other splits" })
+map("n", "<leader>ww", "<C-w>p", { desc = "Jump to last window" })
+map("n", "<leader>wn", "<C-w>w", { desc = "Next splitter" })
+map("n", "<leader>wp", "<C-w>W", { desc = "Prev splitter" })
 
 -- Resize splits with Ctrl+Shift+H/L
 map("n", "<C-S-h>", "<cmd>vertical resize -5<cr>", { desc = "Shrink split left" })
 map("n", "<C-S-l>", "<cmd>vertical resize +5<cr>", { desc = "Grow split right" })
-map("n", "<C-S-k>", "<cmd>resize -5<cr>",           { desc = "Shrink split up" })
-map("n", "<C-S-j>", "<cmd>resize +5<cr>",           { desc = "Grow split down" })
+map("n", "<C-S-k>", "<cmd>resize -5<cr>", { desc = "Shrink split up" })
+map("n", "<C-S-j>", "<cmd>resize +5<cr>", { desc = "Grow split down" })
 
 -- ── Jump List (replaces IdeaVim [[ and ]]) ────────────────────
 map("n", "[[", "<C-o>", { desc = "Jump back" })
 map("n", "]]", "<C-i>", { desc = "Jump forward" })
+map("n", "]q", "<cmd>cnext<CR>", { desc = "Next quickfix item" })
+map("n", "[q", "<cmd>cprev<CR>", { desc = "Previous quickfix item" })
 
 -- ── Buffer Management ────────────────────────────────────────
 -- <Tab>/<S-Tab> for next/prev buffer is set in plugins/ui.lua (bufferline)
-map("n", "<leader>cb", "<cmd>bd<cr>",             { desc = "Close buffer" })
-map("n", "<leader>ca", "<cmd>bufdo bd<cr>",       { desc = "Close all buffers" })
-map("n", "<leader>co", "<cmd>%bd|e#|bd#<cr>",     { desc = "Close all but current" })
-map("n", "<leader>C",  "<cmd>e #<cr>",            { desc = "Reopen last closed buffer" })
-map("n", "<leader>.",  "<C-^>",                   { desc = "Alternate buffer" })
+map("n", "<leader>cb", "<cmd>bd<cr>", { desc = "Close buffer" })
+map("n", "<leader>ca", "<cmd>bufdo bd<cr>", { desc = "Close all buffers" })
+map("n", "<leader>co", "<cmd>%bd|e#|bd#<cr>", { desc = "Close all but current" })
+map("n", "<leader>C", "<cmd>e #<cr>", { desc = "Reopen last closed buffer" })
+map("n", "<leader>.", "<C-^>", { desc = "Alternate buffer" })
 
 -- ── Blank Line Insertion ─────────────────────────────────────
 map("n", "zj", "o<Esc>k", { desc = "Insert line below" })
@@ -78,4 +80,4 @@ map("v", "P", '"_dP', { desc = "Paste without yanking" })
 
 -- ── Toggle ───────────────────────────────────────────────────
 map("n", "<leader>-=", "<cmd>set rnu!<cr>", { desc = "Toggle relative numbers" })
-map("n", "<leader>0",  "<cmd>only<cr>",     { desc = "Hide all windows (keep current)" })
+map("n", "<leader>0", "<cmd>only<cr>", { desc = "Hide all windows (keep current)" })
