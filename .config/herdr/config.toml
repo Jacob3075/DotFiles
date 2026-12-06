@@ -1,0 +1,35 @@
+onboarding = false
+
+[keys]
+split_vertical = "prefix+|"
+split_horizontal = "prefix+minus"
+next_tab = "prefix+tab"
+previous_tab = "prefix+shift+tab"
+rename_tab = "prefix+r"
+rename_workspace = "prefix+shift+r"
+switch_workspace = "prefix+1..9"
+focus_agent = "prefix+alt+1..9"
+# moved to free up the keys above
+switch_tab = []
+resize_mode = "prefix+m"
+reload_config = "prefix+ctrl+r"
+cycle_pane_next = "prefix+."
+cycle_pane_previous = "prefix+,"
+last_pane = "prefix+space"
+goto = "prefix+ctrl+f"
+
+[experimental]
+pane_history = true
+
+[ui]
+show_agent_labels_on_pane_borders = true
+
+[ui.toast]
+delivery = "system"
+
+[ui.sound]
+enabled = true
+
+[theme]
+name = "catppuccin"
+auto_switch = false
