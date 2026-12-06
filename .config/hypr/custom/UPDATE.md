@@ -101,7 +101,7 @@ The installer may also offer to back up clashing top-level dirs to
 
 - `~/.config/hypr/hypridle.conf` — your 15/30 min timeouts, no lock listener
 - `~/.config/hypr/hyprlock.conf` — `$TIME12`
-- `~/.config/fish/conf.d/` — incl. `zz-user-restore.fish`
+- `~/.config/fish/conf.d/` — incl. `zz-personal.fish`
 - `~/.config/illogical-impulse/config.json`
 - `~/.config/hypr/monitors.lua`
 
