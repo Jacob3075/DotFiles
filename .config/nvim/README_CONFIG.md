@@ -40,10 +40,12 @@
 | **catppuccin** | Colorscheme | Mocha, transparent BG |
 | **tokyonight** | Colorscheme | Inactive backup |
 | **bufferline.nvim** | Tab bar | Tabs with diagnostics, **5 color-coded groups** |
-| **lualine.nvim** | Statusline | Mode, git, diagnostics, filename |
+| **lualine.nvim** | Statusline | Mode, git, diagnostics, filename, 🔴 macro recording |
 | **noice.nvim** | UI messages | Bottom search, command palette |
 | **nvim-notify** | Notifications | Fade animations, 3s timeout |
-| **dressing.nvim** | UI popups | Better vim.ui.select/input |
+| **dressing.nvim** | UI popups | Better vim.ui.input |
+| **dropbar.nvim** | Breadcrumbs | Winbar symbol path, `<leader>;` pick; also replaces vim.ui.select |
+| **snacks.nvim (dashboard)** | Start screen | LoTM pathway art; `s` restore session, `L` Lazy (`f/g/r/n/c/q` hidden but active) |
 | **indent-blankline** | Indent guides | Scope highlighting |
 | **which-key.nvim** | Key hints | Leader key popup hints |
 | **nvim-web-devicons** | File icons | Dependency for UI plugins |
@@ -71,7 +73,7 @@
 | **blink.cmp** | Completion | Treesitter info, ghost text |
 | **LuaSnip** | Snippets | VSCode format support |
 | **friendly-snippets** | Snippet library | Pre-made snippets |
-| **actions-preview.nvim** | Code actions | `<CR><CR>` intentions menu |
+| **actions-preview.nvim** | Code actions | Installed, but the per-buffer LSP `<CR><CR>` takes precedence |
 
 ### Treesitter
 
@@ -99,9 +101,15 @@
 | **vim-exchange** | Swap text | `cx{motion}` |
 | **vim-ReplaceWithRegister** | Replace + register | `gR` |
 | **vim-visual-multi** | Multi-cursor | `<A-j/k>` add cursors |
-| **neotest** | Test runner | Summary, run, debug |
+| **neotest** | Test runner | Summary, run, debug (no adapters configured yet) |
 | **move.nvim** | Move lines | `[s/]s` move up/down |
 | **grug-far.nvim** | Find/replace | `<leader>R` project-wide |
+
+### Tasks & Running
+
+| Plugin | Purpose | Config |
+|--------|---------|--------|
+| **overseer.nvim** | Task runner | Builtin cargo/make/npm templates; output docked at the bottom on start; errors → quickfix + diagnostics; rerunning a task kills the old one |
 
 ### Debugging
 
@@ -146,8 +154,8 @@
 
 | Plugin | Purpose | Config |
 |--------|---------|--------|
-| **rustaceanvim** | Rust LSP | rust-analyzer with inlay hints |
-| **rustowl** | Rust ownership | Visualizes borrows/lifetimes |
+| **rustaceanvim** | Rust LSP | rust-analyzer + clippy, inlay hints; runnables/tests run through overseer |
+| **rustowl** | Rust ownership | Visualizes borrows/lifetimes; binary at `~/tools/rustowl/rustowl` (see below) |
 
 ---
 
@@ -195,6 +203,13 @@
 | `<leader>id` | Document diagnostics |
 | `<leader>st` | **Show TODOs** |
 | `<leader>rn` | LSP: rename |
+| `<leader>ed` | Show diagnostic message (float) |
+| `<leader>ii` | Hover / type info |
+| `<leader>;` | Pick breadcrumb symbol (dropbar) |
+| `<leader>or` | Overseer: run task (pick template) |
+| `<leader>ot` | Overseer: toggle task panel |
+| `<leader>oa` | Overseer: task action |
+| `<leader>,,` | Overseer: rerun last task |
 | `<leader>=` | LSP: format |
 | `<leader>si/su` | Show implementations/usages |
 | `<leader>dbb/dbt` | Toggle breakpoint |
@@ -211,7 +226,9 @@
 |------|--------|
 | `jk` / `jj` | Exit insert mode |
 | `H` / `L` | Start/end of line |
-| `[[` / `]]` | Jump back/forward |
+| `[[` / `]]` | Jump back/forward (also in Rust buffers) |
+| `[q` / `]q` | Previous/next quickfix item |
+| `[;` / `];` | Context start / select next context (dropbar) |
 | `gd` / `gi` / `gr` | Goto definition/implementation/references |
 | `[e` / `]e` | Previous/next error |
 | `[m` / `]m` | Previous/next method |
@@ -226,10 +243,14 @@
 | `;;g/f/d/s/a` | Harpoon slots 1-5 |
 | `;ha` | Harpoon add file |
 | `;hh` / `;hs` | Harpoon menu |
-| `,,` / `,dd` | Debug continue |
+| `,,` / `,dd` | Debug continue (`,,` is "pick runnable" in Rust buffers) |
 | `,n` / `,i` / `,o` | Step over/into/out |
-| `,t` | Toggle test summary |
-| `,c` | Run test file |
+| `,rc` | Debug: run to cursor |
+| `,s` | **Stop everything**: all running overseer tasks + debug session |
+| `,t` / `,to` | Test summary / output (neotest) |
+| `,c` | Run test file (neotest) |
+| `,rt` / `,rl` | Run nearest / last test (neotest) |
+| `,dc` | Debug nearest test (neotest) |
 | `,r` | Open terminal |
 | `;sm` | String manipulation menu |
 | `;sc` | Switch case |
@@ -248,6 +269,37 @@
 | `<A-j>` / `<A-k>` | Add cursor down/up |
 | `<M-w>` / `<M-e>` / `<M-b>` | **Spider motion (camelCase/snake_case)** |
 | `<CR><CR>` | Code actions (intentions) |
+| `K` | Hover |
+
+### Rust Buffers (override the keys above)
+
+Set in `lua/plugins/rust.lua` when rust-analyzer attaches. IdeaVim-style run configs; everything runs as an overseer task, so output shows in the bottom panel and `,s` stops it.
+
+| Keys | Action |
+|------|--------|
+| `,r` | Rerun last runnable (opens picker if none yet) |
+| `,,` | Pick runnable (bins, tests, modules, doctests) |
+| `,c` | Run test / module / `main` at cursor |
+| `,t` | Pick test |
+| `,b` | `cargo build` |
+| `,s` | Stop all running tasks + debugger |
+| `K` / `<leader>ii` | Hover actions (press twice to enter, `<CR>` to run an action) |
+| `K` (visual) | Hover info for selected expression |
+| `<CR><CR>` | Grouped code actions (visual mode uses generic LSP actions) |
+| `J` (normal/visual) | Smart join lines (fixes commas, braces) |
+| `<leader>rd` | Full cargo-style rendered diagnostic for current line |
+| `<leader>re` | Explain error code (`rustc --explain`) |
+| `<leader>rt` | Pick test |
+| `<leader>ro` | Toggle RustOwl visuals |
+| `<leader>rO` | RustOwl colour legend |
+
+Because `,r` fires instantly, the neotest `,rt` / `,rl` and debug `,rc` maps can't be used in Rust buffers.
+
+Occasionally useful: `:RustLsp expandMacro`, `:RustLsp openDocs`, `:RustLsp parentModule`, `:RustLsp openCargo`, `:RustLsp debuggables`.
+
+### RustOwl install
+
+Neovim runs `~/tools/rustowl/rustowl` (installed via RustOwl's own script, then moved out of `~/.rustowl`). Its toolchain lives in `~/tools/rustowl/sysroot`, next to the binary. **Don't install the AUR `rustowl-bin` package**: it creates a bare `/opt/rustowl` sysroot that RustOwl prefers and that breaks analysis ("Invalid analysis target").
 
 ---
 
@@ -259,6 +311,7 @@
 - **Auto-resize splits** - On terminal resize
 - **Strip whitespace** - On save for code files
 - **Filetype options** - 2-space indent for lua, json, yaml, html, css, js, ts
+- **Rust ftplugin** (`after/ftplugin/rust.lua`) - removes rust.vim's buffer-local `[[ ]] [] ][` so the global jump-list maps work
 
 ---
 
