@@ -1,3 +1,37 @@
+local function show_rustowl_legend()
+  local lines = {
+    " 🦉 RustOwl Visual Guide ",
+    " ─────────────────────────────────────────────────────────────",
+    "  🟩 Green  -> Variable Lifetime (Solid = Live, Wavy = Maybe)",
+    "  🟦 Blue   -> Immutable / Shared Borrow (&T)",
+    "  🟪 Purple -> Mutable / Exclusive Borrow (&mut T)",
+    "  🟧 Orange -> Value Moved / Function Ownership Transfer",
+    "  🟥 Red    -> Lifetime Error / Illegal Overlapping References",
+  }
+  local buf = vim.api.nvim_create_buf(false, true)
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+
+  local width = 62
+  local height = #lines
+  local ui = vim.api.nvim_list_uis()[1]
+
+  if ui then
+    vim.api.nvim_open_win(buf, true, {
+      relative = "editor",
+      width = width,
+      height = height,
+      col = math.floor((ui.width - width) / 2),
+      row = math.floor((ui.height - height) / 2),
+      style = "minimal",
+      border = "rounded",
+    })
+    -- Close the window cleanly by pressing any key or q
+    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf, silent = true })
+  end
+end
+
+vim.keymap.set("n", "<leader>rO", show_rustowl_legend, { desc = "RustOwl Legend" })
+
 return {
   -- ── 1. RUSTACEANVIM (The Core Driver) ─────────────────────────────
   {
