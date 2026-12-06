@@ -22,7 +22,23 @@ return {
       -- ── Run / Continue (mirrors ,, and ,dd from IdeaVim) ───
       { ",,",           function() require("dap").continue()          end, desc = "Debug: run / continue" },
       { ",dd",          function() require("dap").continue()          end, desc = "Debug: start" },
-      { ",s",           function() require("dap").terminate()         end, desc = "Debug: stop" },
+      -- Stop everything: debug session + any running overseer task (builds, runs, tests)
+      { ",s", function()
+          local stopped = 0
+          local ok, overseer = pcall(require, "overseer")
+          if ok then
+            for _, task in ipairs(overseer.list_tasks({ status = "RUNNING" })) do
+              task:stop()
+              stopped = stopped + 1
+            end
+          end
+          local dap = require("dap")
+          if dap.session() then
+            dap.terminate()
+            stopped = stopped + 1
+          end
+          if stopped == 0 then vim.notify("Nothing running", vim.log.levels.INFO) end
+        end, desc = "Stop all runs / builds / tests / debug" },
 
       -- ── Step controls ───────────────────────────────────────
       { ",n",           function() require("dap").step_over()         end, desc = "Debug: step over" },
