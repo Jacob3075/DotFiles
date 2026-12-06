@@ -1,0 +1,10 @@
+# Files from /etc that `etc-snapshot` copies into ~/.local/share/etc-snapshot.
+# One absolute path per line. Never list files with secrets (keys, passwords, tokens).
+
+# CoolerControl: fan curves, profiles, modes, alerts
+/etc/coolercontrol/config.toml
+/etc/coolercontrol/config-ui.json
+/etc/coolercontrol/alerts.json
+/etc/coolercontrol/modes.json
+/etc/coolercontrol/overrides.toml
+/etc/coolercontrol/calibrations.json

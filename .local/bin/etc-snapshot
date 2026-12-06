@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Snapshot selected /etc config files into $HOME so the dotfiles bare repo can track them.
+#
+# Usage:
+#   etc-snapshot            copy the listed files from /etc into the snapshot (default)
+#   etc-snapshot diff       show differences between /etc and the snapshot
+#   etc-snapshot restore    copy the snapshot back into /etc (uses sudo, asks first)
+#   etc-snapshot list       print the files that are tracked
+#
+# The files to copy are listed in ~/.config/etc-snapshot/files, one absolute path per line.
+# Only list files without secrets: the snapshot is committed and pushed.
+
+set -euo pipefail
+
+LIST="${XDG_CONFIG_HOME:-$HOME/.config}/etc-snapshot/files"
+DEST="${XDG_DATA_HOME:-$HOME/.local/share}/etc-snapshot"
+
+files() {
+    [[ -f "$LIST" ]] || { echo "No file list at $LIST" >&2; exit 1; }
+    grep -vE '^\s*(#|$)' "$LIST"
+}
+
+cmd_save() {
+    local f changed=0
+    while IFS= read -r f; do
+        if [[ ! -r "$f" ]]; then
+            echo "skip (not readable): $f" >&2
+            continue
+        fi
+        if ! cmp -s "$f" "$DEST$f" 2>/dev/null; then
+            mkdir -p "$(dirname "$DEST$f")"
+            cp -- "$f" "$DEST$f"
+            echo "updated: $f"
+            changed=1
+        fi
+    done < <(files)
+    ((changed)) || echo "snapshot already up to date"
+}
+
+cmd_diff() {
+    local f
+    while IFS= read -r f; do
+        diff -u --label "snapshot$f" --label "$f" "$DEST$f" "$f" || true
+    done < <(files)
+}
+
+cmd_restore() {
+    local f
+    echo "This copies these snapshot files over /etc:"
+    while IFS= read -r f; do [[ -f "$DEST$f" ]] && echo "  $f"; done < <(files)
+    read -rp "Continue? [y/N] " ans
+    [[ "$ans" == [yY] ]] || exit 1
+    while IFS= read -r f; do
+        [[ -f "$DEST$f" ]] || continue
+        sudo install -D -m 644 -- "$DEST$f" "$f"
+        echo "restored: $f"
+    done < <(files)
+}
+
+case "${1:-save}" in
+    save) cmd_save ;;
+    diff) cmd_diff ;;
+    restore) cmd_restore ;;
+    list) files ;;
+    -h|--help|help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' ;;
+    *) echo "Unknown command: $1 (try --help)" >&2; exit 1 ;;
+esac
