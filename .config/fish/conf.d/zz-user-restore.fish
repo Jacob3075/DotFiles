@@ -26,3 +26,6 @@ end
 # Trust the home-server gateway Caddy internal CA (trek/actual MCP)
 set -gx NODE_EXTRA_CA_CERTS /home/jacob/.config/opencode/certs/gateway-root.crt
 fish_add_path --move --prepend $HOME/.local/bin
+
+# Dotfiles: bare repo at ~/.dotfiles, work tree is $HOME
+alias dot 'git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
