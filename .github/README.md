@@ -19,20 +19,22 @@ Untracked files are hidden (`status.showUntrackedFiles no`), so nothing in `$HOM
 
 ## Setting up a new machine
 
-```bash
-git clone --bare https://github.com/Jacob3075/DotFiles ~/.dotfiles
-alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
-dot config status.showUntrackedFiles no
-dot checkout   # fails if files already exist: move them away and retry
-```
+1. Install [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) first (`git clone` it to `~/.cache/dots-hyprland`, then `./setup install`). Its installer writes its own defaults all over `~/.config`.
+2. Clone this repo and check it out over those defaults, so my versions win:
 
-Then, in order:
+   ```bash
+   git clone --bare https://github.com/Jacob3075/DotFiles ~/.dotfiles
+   alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
+   dot config status.showUntrackedFiles no
+   dot checkout -f   # -f: overwrite the installer's copies of tracked files
+   ```
 
-1. Install [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (see below), then run `dot checkout -- .` to put my overrides back on top of what its installer wrote.
-2. Clone the shell: `git clone https://github.com/pctrade/end4-pC ~/.config/quickshell/end4-pC`.
-3. Restore `/etc` configs: `etc-snapshot restore`.
-4. Recreate the secrets listed below.
-5. Open `nvim` once to let lazy.nvim install plugins from `lazy-lock.json`.
+3. Clone the shell: `git clone https://github.com/pctrade/end4-pC ~/.config/quickshell/end4-pC`.
+4. Restore `/etc` configs: `etc-snapshot restore`.
+5. Recreate the secrets listed below.
+6. Open `nvim` once to let lazy.nvim install plugins from `lazy-lock.json`.
+
+`dot checkout -f` only replaces files this repo tracks; everything else the installer wrote is left alone.
 
 ## What's tracked
 
@@ -59,7 +61,15 @@ Not tracked here; installed from upstream and customised through the files above
 | [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) | `~/.cache/dots-hyprland` | `cb1c428b` (2026-11-08) |
 | [pctrade/end4-pC](https://github.com/pctrade/end4-pC) (quickshell, `qsConfig = end4-pC`) | `~/.config/quickshell/end4-pC` | `8135351` (2026-11-07) |
 
-**Updating dots-hyprland:** its `./setup install` overwrites most of `~/.config`, and deletes `~/.config/quickshell/end4-pC` unless run with `--skip-quickshell`. After updating:
+**Updating dots-hyprland:** its `./setup install` overwrites most of `~/.config`, and deletes `~/.config/quickshell/end4-pC` unless run with `--skip-quickshell`. Of the tracked files:
+
+| Installer does | Files |
+|---|---|
+| Overwrites (need restoring) | `hypr/hyprland/shellOverrides/main.lua` (blanked), `kitty/kitty.conf` |
+| Leaves alone | `hypr/custom/`, `fish/conf.d/`; `hypridle.conf` and `hyprlock.conf` (it writes its version as `*.new` instead) |
+| Doesn't touch | everything else (nvim, herdr, Claude, opencode, etc-snapshot) |
+
+After updating:
 
 ```fish
 dot status                         # tracked files the installer changed
