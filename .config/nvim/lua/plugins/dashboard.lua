@@ -21,13 +21,27 @@ return {
   opts = {
     dashboard = {
       enabled = true,
+      preset = {
+        keys = {
+          -- show these
+          { icon = "", key = "s", desc = "Restore Session", section = "session" },
+          { icon = "", key = "L", desc = "Lazy",            action = ":Lazy",                                                                 enabled = package.loaded.lazy ~= nil, hidden = false },
+          -- hide these but keep the shortcuts working
+          { icon = "", key = "n", desc = "New File",        action = ":ene | startinsert",                                                    hidden = true },
+          { icon = "", key = "g", desc = "Find Text",       action = ":lua Snacks.dashboard.pick('live_grep')",                               hidden = true },
+          { icon = "", key = "r", desc = "Recent Files",    action = ":lua Snacks.dashboard.pick('oldfiles')",                                hidden = true },
+          { icon = "", key = "q", desc = "Quit",            action = ":qa",                                                                   hidden = true },
+          { icon = "", key = "f", desc = "Find File",       action = ":lua Snacks.dashboard.pick('files')",                                   hidden = true },
+          { icon = "", key = "c", desc = "Config",          action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})", hidden = true },
+        },
+      },
       sections = {
         -- 1. The Terminal Image Block (Top)
         {
           section = "terminal",
           cmd = image_cmd,
           height = 25,
-          padding = 1,
+          padding = 0,
           auto_close = true,
           interactive = false,
         },

@@ -3,6 +3,11 @@
 -- lualine · noice · nvim-notify · dressing · indent-blankline
 -- ============================================================
 
+local function macro_recording()
+  local reg = vim.fn.reg_recording()
+  return reg ~= "" and ("🔴 @" .. reg) or ""
+end
+
 return {
 
   -- ── Icons (dependency for most UI plugins) ─────────────────
@@ -23,7 +28,7 @@ return {
         lualine_a = { "mode" },
         lualine_b = { "branch", "diff", "diagnostics" },
         lualine_c = { { "filename", path = 1 } }, -- relative path
-        lualine_x = { "encoding", "fileformat", "filetype" },
+        lualine_x = { macro_recording, "fileformat", "filetype" },
         lualine_y = { "progress" },
         lualine_z = { "location" },
       },
