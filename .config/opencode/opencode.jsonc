@@ -1,0 +1,33 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "plugin": [
+        "opencode-models-discovery"
+    ],
+    "provider": {
+        "lmstudio": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "LM Studio (local)",
+            "options": {
+                "baseURL": "http://192.168.0.12:1234/v1",
+                "modelsDiscovery": {
+                    "enabled": true
+                }
+            }
+        }
+    },
+    "mcp": {
+        "servers": {
+            "trek": {
+                "type": "remote",
+                "url": "https://192.168.0.250:8444/mcp",
+                "oauth": {
+                    "client_id": "{file:./.secrets/trek-client-id}",
+                    "client_secret": "{file:./.secrets/trek-client-secret}",
+                    "callback_port": 19876,
+                    "redirect_uri": "http://127.0.0.1:19876/callback"
+                },
+                "disabled": true
+            }
+        }
+    }
+}
